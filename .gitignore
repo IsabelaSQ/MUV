@@ -1,0 +1,23 @@
+# Segredos e ambiente local
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+
+# Dependências instaladas localmente
+/backend/vendor/
+/backend/node_modules/
+/frontend/node_modules/
+
+# Cache, logs e arquivos gerados pelo Laravel
+/backend/bootstrap/cache/*.php
+/backend/storage/framework/cache/**
+/backend/storage/framework/sessions/**
+/backend/storage/framework/views/**
+/backend/storage/logs/**
+
+# Temporários e arquivos do sistema
+/tmp/
+/outputs/MUV-projeto-organizado.zip
+*.log
+Thumbs.db
+.DS_Store

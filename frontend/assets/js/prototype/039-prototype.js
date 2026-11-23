@@ -1,0 +1,2 @@
+const setNavBeforeRequestMatch=setNav;setNav=function(){setNavBeforeRequestMatch();if(['search','request','offer'].includes(MUV.page))document.getElementById('nav-search')?.classList.add('active')};
+const requestPageBeforeMatchPolish=requestPage;requestPage=function(r){requestPageBeforeMatchPolish(r);r.querySelector('.request-chat > div:first-child > button.btn.light')?.classList.add('request-back')};
