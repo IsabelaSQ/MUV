@@ -1,2 +1,0 @@
-const cancelPageBeforeTrainerProfile=cancelPage;
-cancelPage=function(r){cancelPageBeforeTrainerProfile(r);const coach=MUV.activeCoach||MUV.pool.find(person=>person.name==='Marina Costa')||{};const index=MUV.pool.findIndex(person=>person.name===coach.name);const portrait=coach.photo||muvCoachPortraits[index>=0?index%muvCoachPortraits.length:0];const avatar=r.querySelector('.cancelpanel .modalcoach .avatar');if(avatar)avatar.innerHTML=`<img src="${esc(portrait)}" alt="Foto de perfil de ${esc(coach.name||'treinador')}">`};

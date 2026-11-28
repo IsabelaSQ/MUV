@@ -1,1 +1,0 @@
-const athletePageWithFeedbackSpace=athletePage;athletePage=function(r){athletePageWithFeedbackSpace(r);const weeklyHeading=[...r.querySelectorAll('.section-head')].find(section=>section.querySelector('h2')?.textContent.trim()==='Resumo da semana');weeklyHeading?.querySelector('button')?.remove()};

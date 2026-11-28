@@ -34,6 +34,31 @@ class UserFactory extends Factory
     }
 
     /**
+     * Aluno com perfil de preferências já criado.
+     */
+    public function athlete(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => 'athlete'])
+            ->afterCreating(fn (User $user) => $user->athleteProfile()->create());
+    }
+
+    /**
+     * Treinador com credencial validada e perfil profissional.
+     */
+    public function coach(int $price = 200): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => 'coach',
+            'active_mode' => 'coach',
+            'credential_number' => 'CREF 000001-G/SC',
+            'credential_status' => 'valid',
+        ])->afterCreating(function (User $user) use ($price): void {
+            $user->athleteProfile()->create();
+            $user->coachProfile()->create(['sport' => 'Corrida de rua', 'formats' => ['Remoto'], 'price' => $price]);
+        });
+    }
+
+    /**
      * Indicate that the model's email address should be unverified.
      */
     public function unverified(): static

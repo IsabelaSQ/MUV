@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MUV · Conexão que Move</title>
+<meta name="description" content="MUV conecta atletas a treinadores com credenciais verificadas.">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/muv.css">
+<script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="top" id="topbar">
+    <a class="brand" href="/" data-link aria-label="MUV, página inicial"><div>MUV<small>CONEXÃO QUE MOVE</small></div></a>
+    <nav class="nav" id="mainnav" aria-label="Navegação principal"></nav>
+    <div class="user" id="useractions"></div>
+  </header>
+  <main id="screen" class="main" tabindex="-1"><div class="page-loading">Carregando…</div></main>
+  <footer class="footer" id="footer"></footer>
+</div>
+<div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true"><button class="close" type="button" aria-label="Fechar" data-close-modal>×</button><div id="modalcontent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

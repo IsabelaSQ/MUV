@@ -3,11 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Media;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Illuminate\Http\Response;
 
 class AdminCredentialController extends Controller
 {
@@ -24,28 +24,32 @@ class AdminCredentialController extends Controller
                 'email' => $coach->email,
                 'credential_number' => $coach->credential_number,
                 'document_available' => filled($coach->credential_document_path)
-                    && Storage::disk('local')->exists($coach->credential_document_path),
+                    && Media::query()->whereKey($coach->credential_document_path)->exists(),
                 'submitted_at' => $coach->created_at?->toIso8601String(),
             ]);
 
         return response()->json(['coaches' => $coaches]);
     }
 
-    public function document(User $user): StreamedResponse
+    public function document(User $user): Response
     {
-        abort_unless(
-            $user->role === 'coach'
-                && filled($user->credential_document_path)
-                && Storage::disk('local')->exists($user->credential_document_path),
-            404,
-        );
+        $media = $user->isCoach() && filled($user->credential_document_path)
+            ? Media::query()->find($user->credential_document_path)
+            : null;
 
-        return Storage::disk('local')->download($user->credential_document_path);
+        abort_unless($media, 404);
+
+        return response(base64_decode($media->data_base64), 200, [
+            'Content-Type' => $media->mime_type,
+            'Content-Disposition' => 'inline; filename="'.addslashes($media->original_name ?: 'comprovante').'"',
+            'Cache-Control' => 'private, no-store',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
     }
 
     public function approve(User $user, Request $request): JsonResponse
     {
-        abort_unless($user->role === 'coach', 404);
+        abort_unless($user->isCoach(), 404);
         abort_unless($user->credential_status === 'pending', 409, 'Esta credencial não está aguardando análise.');
 
         $user->forceFill([
@@ -60,7 +64,7 @@ class AdminCredentialController extends Controller
 
     public function reject(User $user, Request $request): JsonResponse
     {
-        abort_unless($user->role === 'coach', 404);
+        abort_unless($user->isCoach(), 404);
         abort_unless($user->credential_status === 'pending', 409, 'Esta credencial não está aguardando análise.');
 
         $validated = $request->validate([
