@@ -1,20 +1,25 @@
-# Arquitetura inicial
+# Arquitetura
 
-## Decisões fechadas
+## Visão geral
 
-- Linguagens: PHP no backend e JavaScript, HTML e CSS no frontend.
-- Backend: Laravel 13, com Models, Controllers e rotas de API que respondem JSON.
-- Frontend: preservar a interface e os fluxos do protótipo; separar os estilos e os scripts em arquivos próprios.
-- Banco de desenvolvimento: MySQL local. Nenhum serviço hospedado pago é requisito.
-- Perfis previstos: atleta, treinador e administrador. A criação de contas administrativas não será pública.
-- Dados da demonstração devem ser fictícios. Não enviar documentos pessoais reais nem credenciais ao Git.
+- **Um único projeto Laravel** (`backend/`) serve a API (`/api/*`) e o site (`public/index.html`). Como site e API têm o mesmo endereço, o login por sessão (cookie) funciona sem configuração de CORS.
+- **Site:** HTML, CSS e JavaScript puro com módulos ES. `assets/js/core/` tem o cliente da API, o roteador (History API), a navbar e utilitários; `assets/js/pages/` tem um arquivo por tela.
+- **Visual:** `assets/css/base.css` é o CSS aprovado do protótipo; `assets/css/muv.css` traz os estilos novos.
+- **Dados por usuário:** toda consulta da API filtra pela pessoa logada. Conversas só abrem para o aluno e o treinador envolvidos, pagamentos só para quem pagou e comprovantes só para o dono e a administração. Os testes em `tests/Feature/CoachingFlowTest.php` cobrem essas regras.
+- **Arquivos (fotos e comprovantes):** ficam no banco (tabela `media`), porque a Vercel não tem disco persistente.
+- **Prazos** (solicitação expira em 3 dias, plano pausa quando o período pago termina) são aplicados quando os dados são lidos, sem precisar de tarefas agendadas.
 
-## Como manter a fidelidade ao protótipo
+## Perfis
 
-O arquivo original em `outputs/` permanece intacto. `frontend/index.html` carrega a folha de estilos extraída e os scripts clássicos na mesma ordem em que apareciam no documento, preservando dependências globais e handlers inline enquanto a interface é integrada gradualmente à API.
+Aluno, treinador e administrador. Treinadores podem navegar como aluno ("Entrar como aluno" no menu do perfil), usando a mesma conta. Contas administrativas não são criadas pelo site: use `php artisan muv:make-admin email@exemplo.com`.
 
-Os scripts estão inicialmente numerados (`001`–`040`) para preservar sua ordem e evitar mudar interações nesta etapa. Depois, ao conectar cada fluxo ao backend, os trechos podem ser reorganizados por domínio (autenticação, match, blog, treino, conversas e perfil), sempre em alterações pequenas.
+## Pagamentos
 
-## Limites da primeira separação
+- Mercado Pago, Checkout Transparente com o *Card Payment Brick*: os dados do cartão vão direto ao Mercado Pago, que devolve um token; o backend cria o pagamento com o valor que está no banco.
+- Webhook em `POST /api/webhooks/mercadopago`, com validação da assinatura `x-signature`. O backend sempre consulta o pagamento na API do Mercado Pago antes de confiar na notificação.
+- Sem credenciais configuradas, o sistema usa o modo **simulado** (para desenvolvimento local).
+- Treinadores escolhem entre o plano Essencial (grátis, taxa de 15%) e o Pro (R$ 39,90/mês, taxa de 8%).
 
-A tela continua sendo o protótipo demonstrativo. Os dados e ações ainda não são persistidos no Laravel/MySQL. Login real, autorização por perfil, API dos fluxos e uploads precisam ser implementados em etapas seguintes, mantendo o comportamento visual aprovado.
+## E-mail
+
+Redefinição de senha pelo *password broker* do Laravel. O link aponta para `/redefinir-senha?token=…&email=…`, que valida o token antes de mostrar o formulário. O envio usa o SMTP do Brevo.
