@@ -1,7 +1,7 @@
 // Treino do dia com cronômetro por etapas e vídeos de demonstração.
 import { api } from '../core/api.js';
 import { navigate } from '../core/router.js';
-import { esc, avatar, toast, showModal, closeModal } from '../core/ui.js';
+import { esc, avatar, toast, showModal, closeModal, arrow } from '../core/ui.js';
 
 export const TODAY_WORKOUT = {
     title: 'Intervalados · 6 × 400 m',
@@ -24,7 +24,7 @@ export async function render(root, params, query) {
     }
     const coach = coaching.coach;
 
-    root.innerHTML = `<a class="btn light sm workout-detail-back" href="/aluno" data-link>← Voltar aos treinos</a>
+    root.innerHTML = `<a class="btn light sm workout-detail-back" href="/aluno" data-link>${arrow('left')} Voltar aos treinos</a>
         <section class="workout-detail-hero" style="margin-top:16px"><div>
             <div class="eyebrow" style="color:var(--lime)">Treino de hoje · ${esc(coach.sport || 'Corrida')}</div>
             <h1>${esc(TODAY_WORKOUT.title)}</h1><p>${esc(TODAY_WORKOUT.subtitle)}</p>
@@ -66,9 +66,9 @@ function startWorkout(coaching) {
     showModal(`<div class="eyebrow">Treino em andamento</div>
         <h2 style="font:700 25px Manrope;margin:5px 0">${esc(TODAY_WORKOUT.title)}</h2>
         <div class="timer-stage-controls">
-            <button class="timer-stage-button" id="workout-prev" aria-label="Etapa anterior">‹</button>
+            <button class="timer-stage-button" id="workout-prev" aria-label="Etapa anterior">${arrow('prev')}</button>
             <div class="timer-readout-wrap"><div class="timer-readout" id="workout-timer">00:00</div><button class="timer-play-overlay" id="workout-toggle" aria-label="Pausar cronômetro"><span id="workout-toggle-icon">Ⅱ</span></button></div>
-            <button class="timer-stage-button" id="workout-next" aria-label="Próxima etapa">›</button>
+            <button class="timer-stage-button" id="workout-next" aria-label="Próxima etapa">${arrow('next')}</button>
         </div>
         <p class="timer-stage-position" id="workout-position"></p>
         <p class="timer-state" id="workout-state">Cronometrando seu treino</p>

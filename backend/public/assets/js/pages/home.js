@@ -1,6 +1,6 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
-import { esc } from '../core/ui.js';
+import { esc, arrow } from '../core/ui.js';
 
 const FEEDBACKS = [
     { name: 'Ana Carolina', sport: 'Atleta de corrida', quote: 'Ter um plano que cabe na minha rotina me ajudou a manter a constância.', photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&h=160&q=80' },
@@ -20,7 +20,7 @@ export async function render(root) {
                 <h1>Encontre quem<br>vai levar você <em>mais longe.</em></h1>
                 <p>Conectamos atletas a treinadores qualificados para criar planos alinhados aos seus objetivos, rotina e orçamento.</p>
                 <div class="landactions">
-                    <a class="btn lime" href="/match" data-link>Explorar treinadores →</a>
+                    <a class="btn lime" href="/match" data-link>Explorar treinadores ${arrow()}</a>
                     ${loggedIn ? '' : '<a class="btn outline" href="/cadastro?perfil=treinador" data-link>Sou treinador</a>'}
                 </div>
             </div>
@@ -43,16 +43,16 @@ export async function render(root) {
         </section>
 
         <div class="section-head"><div><h2>Histórias que inspiram</h2><p>Relatos fictícios para apresentar a experiência desejada.</p></div>
-            <div class="testimonial-controls" aria-label="Navegar pelos depoimentos"><button type="button" data-feedback="-1" aria-label="Depoimentos anteriores">‹</button><button type="button" data-feedback="1" aria-label="Mais depoimentos">›</button></div>
+            <div class="testimonial-controls" aria-label="Navegar pelos depoimentos"><button type="button" data-feedback="-1" aria-label="Depoimentos anteriores">${arrow('prev')}</button><button type="button" data-feedback="1" aria-label="Mais depoimentos">${arrow('next')}</button></div>
         </div>
         <section class="publictestimonials" id="testimonials"></section>
 
-        <div class="section-head"><div><h2>Dicas para sua jornada</h2><p>Orientações gerais e publicações de treinadores.</p></div><a class="btn light sm" href="/blog" data-link>Ver todos os posts →</a></div>
+        <div class="section-head"><div><h2>Dicas para sua jornada</h2><p>Orientações gerais e publicações de treinadores.</p></div><a class="btn dark sm see-all" href="/blog" data-link>Ver todos os posts ${arrow()}</a></div>
         <section class="home-featured-posts" id="home-posts"><p class="tiny">Carregando publicações…</p></section>
 
         <section class="publiccta">
             <div><h2>Pronto para dar o próximo passo?</h2><p>Explore os perfis ou crie sua conta para solicitar uma conversa.</p></div>
-            <a class="btn lime" href="${loggedIn ? '/match' : '/cadastro'}" data-link>${loggedIn ? 'Encontrar treinador →' : 'Criar minha conta →'}</a>
+            <a class="btn lime" href="${loggedIn ? '/match' : '/cadastro'}" data-link>${loggedIn ? 'Encontrar treinador' : 'Criar minha conta'} ${arrow()}</a>
         </section>`;
 
     let page = 0;
@@ -78,7 +78,7 @@ export async function render(root) {
             <article class="home-featured-post">
                 <div class="home-featured-art">${post.cover_url ? `<img src="${esc(post.cover_url)}" alt="" loading="lazy">` : ''}</div>
                 <div class="home-featured-body"><span class="tag">${tags[index]} · ${esc(post.category)}</span><h3>${esc(post.title)}</h3><p>${esc(post.excerpt)}</p>
-                <a class="btn read-more sm" href="/blog/${post.id}" data-link>Ler publicação <span class="arrow" aria-hidden="true">→</span></a></div>
+                <a class="btn read-more sm" href="/blog/${post.id}" data-link>Ler publicação ${arrow()}</a></div>
             </article>`).join('');
     } catch {
         root.querySelector('#home-posts').innerHTML = '';

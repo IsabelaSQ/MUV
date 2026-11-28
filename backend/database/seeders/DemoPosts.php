@@ -8,6 +8,37 @@ namespace Database\Seeders;
 class DemoPosts
 {
     /**
+     * Foto de capa (id no Unsplash) de cada artigo, uma diferente para cada um.
+     *
+     * @var array<string, string>
+     */
+    public const COVERS = [
+        'Como começar a correr com constância' => '1538805060514-97d9cc17730c',
+        'Como definir metas possíveis para seus treinos' => '1483721310020-03333e577078',
+        'Hábitos simples para apoiar sua rotina esportiva' => '1490645935967-10de6ba17061',
+        'Por que os dias leves também contam' => '1544367567-0f2fcb009e0b',
+        'Como encaixar o fortalecimento na semana' => '1534438327276-14e5300c3a48',
+        'O que fazer quando a rotina sai do plano' => '1571019613454-1cb2f99b2d8b',
+        'Como ajustar o ritmo nos treinos intervalados' => '1461896836934-ffe607ba8211',
+        'Construindo uma semana de treino equilibrada' => '1584735935682-2f2b69dff9d2',
+        'Sinais de que seu corpo precisa de mais recuperação' => '1506126613408-eca07ce68773',
+        'Da rotina de treino ao dia da prova' => '1502904550040-7534597429ae',
+        'Treino funcional de 20 minutos para dias corridos' => '1599058917212-d750089bc07e',
+        'Mobilidade antes do treino: por onde começar' => '1518310383802-640c2de311b2',
+        'Progressão de carga sem pressa' => '1541534741688-6078c6bfb5c5',
+        'Respiração na natação: o primeiro passo para nadar mais' => '1530549387789-4c1017266635',
+        'Seu primeiro 10 km: um plano de oito semanas' => '1486218119243-13883505764c',
+        'Yoga para quem corre: três posturas para depois do treino' => '1552196563-55cd4e45efb3',
+    ];
+
+    public static function coverUrl(string $title): ?string
+    {
+        $photoId = self::COVERS[$title] ?? null;
+
+        return $photoId ? "https://images.unsplash.com/photo-{$photoId}?auto=format&fit=crop&w=900&h=500&q=80" : null;
+    }
+
+    /**
      * @return list<array{title: string, category: string, body: string, views: int}>
      */
     public static function editorial(): array

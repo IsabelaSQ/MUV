@@ -1,3 +1,4 @@
+import { arrow } from '../core/ui.js';
 import { store } from '../core/state.js';
 
 export async function render(root) {
@@ -40,6 +41,6 @@ export async function render(root) {
 
         <section class="publiccta">
             <div><h2>Vamos começar?</h2><p>Explore os treinadores disponíveis ou crie sua conta gratuitamente.</p></div>
-            <a class="btn lime" href="${store.user ? '/match' : '/cadastro'}" data-link>${store.user ? 'Ir para o Match →' : 'Criar minha conta →'}</a>
+            <a class="btn lime" href="${store.user ? '/match' : '/cadastro'}" data-link>${store.user ? 'Ir para o Match' : 'Criar minha conta'} ${arrow()}</a>
         </section>`;
 }

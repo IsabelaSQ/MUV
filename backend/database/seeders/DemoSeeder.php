@@ -170,7 +170,7 @@ class DemoSeeder extends Seeder
         foreach (DemoPosts::editorial() as $index => $post) {
             Post::create($post + [
                 'author_id' => null,
-                'cover_url' => $this->unsplash(self::COVERS[$index % count(self::COVERS)], 900, 500),
+                'cover_url' => DemoPosts::coverUrl($post['title']),
                 'created_at' => now()->subDays(20 + $index),
             ]);
         }
@@ -179,7 +179,7 @@ class DemoSeeder extends Seeder
             foreach ($posts as $index => $post) {
                 Post::create($post + [
                     'author_id' => $coaches[$coachName]->id,
-                    'cover_url' => $this->unsplash(self::COVERS[($index + 2) % count(self::COVERS)], 900, 500),
+                    'cover_url' => DemoPosts::coverUrl($post['title']),
                     'created_at' => now()->subDays(3 + $index * 4),
                 ]);
             }

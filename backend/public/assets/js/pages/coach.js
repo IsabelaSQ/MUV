@@ -1,6 +1,6 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
-import { esc, avatar, money, shortDate, STATUS_LABELS, dateTime } from '../core/ui.js';
+import { esc, avatar, money, shortDate, STATUS_LABELS, dateTime, arrow } from '../core/ui.js';
 
 export async function render(root) {
     const user = store.user;
@@ -30,7 +30,7 @@ export async function render(root) {
             <section class="panel"><h3>Para hoje</h3>
                 <div class="schedule"><small>PRAZO DE RESPOSTA</small><b>Responder em até 3 dias</b><small>Depois disso, a solicitação expira.</small></div>
                 ${endingSoon.map((request) => `<div class="dangerbox">${esc(request.athlete.name)} cancelou a renovação. Acesso até ${shortDate(request.paid_until)}.</div>`).join('')}
-                <a class="btn light sm" style="margin-top:12px" href="/financeiro" data-link>Ver financeiro →</a>
+                <a class="btn light sm" style="margin-top:12px" href="/financeiro" data-link>Ver financeiro ${arrow()}</a>
             </section>
         </div>
         <section class="panel" style="margin-top:16px"><h3>Meus alunos</h3>

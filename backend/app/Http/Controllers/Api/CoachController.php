@@ -66,7 +66,7 @@ class CoachController extends Controller
         return response()->json([
             'coach' => new CoachResource($coach),
             'reviews' => ReviewResource::collection($coach->receivedReviews()->with('athlete')->latest()->take(6)->get()),
-            'top_posts' => PostResource::collection($coach->posts()->with('author')->orderByDesc('views')->take(3)->get()),
+            'posts' => PostResource::collection($coach->posts()->with('author')->latest()->take(6)->get()),
         ]);
     }
 

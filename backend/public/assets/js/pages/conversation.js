@@ -1,7 +1,7 @@
 // Conversa entre aluno e treinador (solicitação, proposta e acompanhamento).
 import { api } from '../core/api.js';
 import { navigate } from '../core/router.js';
-import { esc, avatar, toast, money, dateTime, confirmModal, STATUS_LABELS, setBusy } from '../core/ui.js';
+import { esc, avatar, toast, money, dateTime, confirmModal, STATUS_LABELS, setBusy, arrow } from '../core/ui.js';
 
 const CHAT_OPEN = ['ongoing', 'offered', 'active'];
 
@@ -46,7 +46,7 @@ export async function render(root, params) {
                         ${request.goal ? `<p class="tiny chat-goal">Objetivo: ${esc(request.goal)}</p>` : ''}
                     </div></div>
                     <div class="chat-header-actions">
-                        <a class="btn back-button sm" href="${backHref}" data-link>← Voltar</a>
+                        <a class="btn back-button sm" href="${backHref}" data-link>${arrow('left')} Voltar</a>
                         ${canCancel ? '<button class="btn outline-danger sm" type="button" id="cancel-request">Cancelar solicitação</button>' : ''}
                     </div>
                 </div>
@@ -55,7 +55,7 @@ export async function render(root, params) {
                 ${status === 'new' && isCoach ? `<div class="cancelchoice"><button class="btn light" type="button" data-action="decline">Recusar</button><button class="btn lime" type="button" data-action="open">Abrir conversa</button></div>` : ''}
                 ${CHAT_OPEN.includes(status) ? `<form class="chat-composer" id="chat-form"><input id="chat-input" maxlength="2000" autocomplete="off" placeholder="${isCoach ? 'Escreva para seu aluno' : 'Escreva para seu treinador'}" aria-label="Mensagem"><button class="btn sm" type="submit">Enviar</button></form>` : ''}
                 ${['ongoing', 'offered'].includes(status) && isCoach ? `<div class="cancelchoice"><button class="btn light" type="button" data-action="decline">Recusar</button><a class="btn lime" href="/proposta/${request.id}" data-link>${status === 'offered' ? 'Editar proposta' : 'Aceitar e montar proposta'}</a></div>` : ''}
-                ${status === 'offered' && !isCoach ? `<div class="offerbox"><b>Proposta recebida</b><p>${esc(request.offer.plan)} · ${money(request.offer.price)}/mês · ${esc(request.offer.format)} · ${esc(request.offer.frequency)}</p><a class="btn lime" href="/pagamento/${request.id}" data-link>Revisar proposta →</a></div>` : ''}
+                ${status === 'offered' && !isCoach ? `<div class="offerbox"><b>Proposta recebida</b><p>${esc(request.offer.plan)} · ${money(request.offer.price)}/mês · ${esc(request.offer.format)} · ${esc(request.offer.frequency)}</p><a class="btn lime" href="/pagamento/${request.id}" data-link>Revisar proposta ${arrow()}</a></div>` : ''}
                 ${status === 'paused' && !isCoach ? `<div class="dangerbox">Acompanhamento pausado até a renovação.</div><a class="btn lime sm" href="/pagamento/${request.id}" data-link>Renovar agora</a>` : ''}
                 ${['active', 'paused'].includes(status) && isCoach ? '<div class="cancelchoice"><button class="btn light sm" type="button" data-action="complete">Encerrar acompanhamento</button></div>' : ''}
                 ${status === 'declined' && !isCoach ? '<a class="btn light sm" href="/match" data-link>Procurar outro treinador</a>' : ''}

@@ -130,7 +130,7 @@ input.file-input[type="file"]::file-selector-button{margin:0 12px 0 0;padding:10
 .deck-position{text-align:center;font-size:12px;color:var(--muted);margin:4px 0 0}
 .match-current{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .coach-profile-modal .coach-profile-cover{height:150px;margin:-26px -26px 0;border-radius:22px 22px 0 0;background:linear-gradient(135deg,#26302a,#839176) center/cover}
-.coach-profile-head{display:flex;align-items:flex-end;gap:16px;margin:-46px 0 14px}
+.coach-profile-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:-46px 0 14px;position:relative}
 .coach-profile-avatar{border:4px solid #fff;box-shadow:0 8px 24px #0002}
 .coach-profile-head h2{margin:4px 0}
 .coach-profile-section{font:700 17px Manrope;margin:24px 0 10px}
@@ -259,3 +259,24 @@ html,body{overflow-x:hidden;max-width:100%}
  .profile-pill>span:not(.avatar-img){display:none}
  .profile-pill{padding:5px}
 }
+
+/* Setas em SVG (ui.js → arrow()) */
+.icon-arrow{width:1.25em;height:1.25em;flex-shrink:0;vertical-align:-.28em;transition:transform .2s ease}
+.btn .icon-arrow{margin:0 -2px}
+.btn:hover .icon-arrow.right{transform:translateX(3px)}
+.btn:hover .icon-arrow.left{transform:translateX(-3px)}
+.btn.read-more .icon-arrow{width:17px;height:17px}
+.deck-nav,.blog-shelf-controls button,.testimonial-controls button,.timer-stage-button{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.deck-nav .icon-arrow{width:24px;height:24px}
+.blog-shelf-controls .icon-arrow,.testimonial-controls .icon-arrow{width:18px;height:18px}
+.timer-stage-button .icon-arrow{width:22px;height:22px}
+.deck-nav:not(:disabled):hover .icon-arrow.right{transform:translateX(2px)}
+.deck-nav:not(:disabled):hover .icon-arrow.left{transform:translateX(-2px)}
+
+/* Botão preto "Ver todos os posts" */
+.btn.dark{background:var(--ink);color:#fff;border:0;display:inline-flex;align-items:center;gap:8px;transition:background .18s,color .18s}
+.btn.dark:hover{background:var(--lime);color:var(--ink)}
+.btn.see-all{padding:10px 16px;border-radius:999px}
+
+/* Tela de login/cadastro: só a logo na navbar */
+#mainnav[hidden]{display:none!important}

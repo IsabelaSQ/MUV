@@ -3,7 +3,7 @@
 import { api } from '../core/api.js';
 import { setUser } from '../core/state.js';
 import { navigate, afterLoginPath } from '../core/router.js';
-import { esc, toast, showModal, setBusy } from '../core/ui.js';
+import { esc, toast, showModal, setBusy, arrow } from '../core/ui.js';
 
 const ASIDE = {
     login: ['Uma boa parceria muda o jeito de treinar.', 'Entre para continuar sua jornada na MUV.'],
@@ -27,7 +27,7 @@ function loginForm() {
         ])}
         <div class="field"><label for="login-email">E-mail</label><input id="login-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required></div>
         <div class="field"><label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" required></div>
-        <button class="btn lime" type="submit">Entrar →</button>
+        <button class="btn lime" type="submit">Entrar ${arrow()}</button>
         <button class="btn light sm forgot-link" type="button" data-forgot>Esqueci minha senha</button>
         <p class="authnote">Ainda não tem conta? <a class="authswitch" href="/cadastro" data-switch="register">Cadastre-se</a></p>
     </form>`;
@@ -52,7 +52,7 @@ function registerForm(role) {
             <div class="field"><label for="reg-doc">Comprovante (foto ou PDF, até 4 MB)</label><input id="reg-doc" class="file-input" name="credential_document" type="file" accept="image/jpeg,image/png,application/pdf"></div>
         </div>
         <label class="consent"><input type="checkbox" id="reg-terms" name="terms" value="1"> <span>Li e aceito os <a href="#" data-terms>Termos de Uso</a> e a <a href="#" data-terms>Política de Privacidade</a>.</span></label>
-        <button class="btn lime" type="submit">Criar conta →</button>
+        <button class="btn lime" type="submit">Criar conta ${arrow()}</button>
         <p class="authnote">Já tem conta? <a class="authswitch" href="/entrar" data-switch="login">Entrar</a></p>
     </form>`;
 }

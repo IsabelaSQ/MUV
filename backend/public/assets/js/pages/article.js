@@ -1,7 +1,7 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
 import { navigate } from '../core/router.js';
-import { esc, avatar, toast, paragraphs, shortDate, confirmModal } from '../core/ui.js';
+import { esc, avatar, toast, paragraphs, shortDate, confirmModal, arrow } from '../core/ui.js';
 
 const REACTIONS = [['heart', '❤️', 'Coração'], ['like', '👍', 'Gostei'], ['dislike', '👎', 'Não gostei']];
 
@@ -38,7 +38,7 @@ export async function render(root, params) {
     const paint = () => {
         const { post, reactions, comments } = data;
         root.innerHTML = `<article class="blog-article-page">
-            <a class="btn light sm" href="/blog" data-link>← Voltar ao Blog</a>
+            <a class="btn light sm" href="/blog" data-link>${arrow('left')} Voltar ao Blog</a>
             <div class="blog-article-cover">${post.cover_url ? `<img src="${esc(post.cover_url)}" alt="Capa: ${esc(post.title)}">` : ''}</div>
             <section class="blog-article-body">
                 <div class="eyebrow">${esc(post.category)} · ${esc(post.author.name)}</div>

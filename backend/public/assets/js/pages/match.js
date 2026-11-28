@@ -2,7 +2,7 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
 import { navigate } from '../core/router.js';
-import { esc, avatar, toast, showModal, closeModal, money, stars, setBusy, shortDate } from '../core/ui.js';
+import { esc, avatar, toast, showModal, closeModal, money, stars, setBusy, shortDate, arrow } from '../core/ui.js';
 
 
 export async function render(root) {
@@ -30,7 +30,7 @@ export async function render(root) {
     if (isAthlete && profile.missing?.length) {
         showModal(`<div class="eyebrow">Personalize sua busca</div><h2>Complete seu perfil primeiro</h2>
             <p>Assim ordenamos os treinadores pela compatibilidade com seus objetivos e rotina. Faltam: <b>${esc(profile.missing.join(', '))}</b>.</p>
-            <a class="btn lime" href="/perfil" data-link>Completar perfil →</a><button class="btn light modal-back-action" type="button" data-close-modal>Agora não</button>`);
+            <a class="btn lime" href="/perfil" data-link>Completar perfil ${arrow()}</a><button class="btn light modal-back-action" type="button" data-close-modal>Agora não</button>`);
     }
 
     if (isAthlete) {
@@ -105,8 +105,8 @@ export async function render(root) {
         const i = state.index;
         $('#deckmount').innerHTML = `<div class="deck-shell">
             ${card(coaches[i - 1], 'left')}${card(coaches[i + 1], 'right')}${card(coaches[i], 'center')}
-            <button class="deck-nav prev" type="button" data-move="-1" aria-label="Perfil anterior" ${i === 0 ? 'disabled' : ''}>←</button>
-            <button class="deck-nav next" type="button" data-move="1" aria-label="Próximo perfil" ${i === coaches.length - 1 ? 'disabled' : ''}>→</button>
+            <button class="deck-nav prev" type="button" data-move="-1" aria-label="Perfil anterior" ${i === 0 ? 'disabled' : ''}>${arrow('left')}</button>
+            <button class="deck-nav next" type="button" data-move="1" aria-label="Próximo perfil" ${i === coaches.length - 1 ? 'disabled' : ''}>${arrow()}</button>
         </div><p class="deck-position">Perfil ${i + 1} de ${coaches.length}</p>`;
     }
 
@@ -168,7 +168,7 @@ async function openCoachProfile(coachId) {
         toast(error.message);
         return;
     }
-    const { coach, reviews, top_posts: topPosts } = data;
+    const { coach, reviews, posts } = data;
 
     document.getElementById('modalcontent').innerHTML = `
         <div class="coach-profile-modal">
@@ -189,11 +189,11 @@ async function openCoachProfile(coachId) {
                     <p>${esc(review.comment || '')}</p>
                 </article>`).join('')}</div>` : '<p class="tiny">Este treinador ainda não recebeu avaliações.</p>'}
 
-            <h3 class="coach-profile-section">Artigos mais lidos de ${esc(coach.name.split(' ')[0])}</h3>
-            ${topPosts.length ? `<div class="coach-top-posts">${topPosts.map((post) => `
+            <h3 class="coach-profile-section">Artigos publicados por ${esc(coach.name.split(' ')[0])}</h3>
+            ${posts.length ? `<div class="coach-top-posts">${posts.map((post) => `
                 <a class="coach-top-post" href="/blog/${post.id}" data-link>
                     <span class="coach-top-post-art">${post.cover_url ? `<img src="${esc(post.cover_url)}" alt="" loading="lazy">` : ''}</span>
-                    <span><b>${esc(post.title)}</b><small>${esc(post.category)} · ${post.views.toLocaleString('pt-BR')} leituras</small></span>
+                    <span><b>${esc(post.title)}</b><small>${esc(post.category)} · ${shortDate(post.created_at)}</small></span>
                 </a>`).join('')}</div>` : '<p class="tiny">Ainda não há publicações deste treinador.</p>'}
 
             <button class="btn lime" type="button" id="profile-request">Solicitar conversa</button>

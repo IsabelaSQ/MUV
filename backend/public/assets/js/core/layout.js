@@ -26,13 +26,28 @@ const NAVS = {
     ],
 };
 
-// Qual item da navbar fica destacado em cada página.
+// Qual item da navbar fica destacado em cada página. As páginas que não estão
+// aqui (conversa, proposta, pagamento, Perfil, Configurações…) mantêm destacado
+// o último item visitado, para a pessoa saber de onde veio.
 const ACTIVE_BY_PAGE = {
     home: 'home', about: 'about', match: 'match', athlete: 'athlete', workout: 'athlete',
-    checkout: 'athlete', cancel: 'athlete', review: 'athlete', payments: null,
-    blog: 'blog', article: 'blog', compose: 'blog', coach: 'coach', offer: 'coach', conversation: null,
-    credential: 'coach', finance: 'finance', admin: 'admin',
+    blog: 'blog', article: 'blog', compose: 'blog', coach: 'coach', credential: 'coach',
+    finance: 'finance', admin: 'admin',
 };
+
+const DEFAULT_ACTIVE = { guest: 'home', athlete: 'athlete', coach: 'coach', admin: 'admin' };
+
+function activeNavKey(page, navKey) {
+    const storageKey = `muv:nav:${navKey}`;
+    const keys = NAVS[navKey].map((item) => item.key);
+    const own = ACTIVE_BY_PAGE[page];
+    if (own && keys.includes(own)) {
+        sessionStorage.setItem(storageKey, own);
+        return own;
+    }
+    const last = sessionStorage.getItem(storageKey);
+    return keys.includes(last) ? last : DEFAULT_ACTIVE[navKey];
+}
 
 function profileMenuItems(user) {
     const items = [
@@ -57,7 +72,7 @@ function profileMenuItems(user) {
 export function renderLayout(route) {
     const user = store.user;
     const navKey = user ? user.mode : 'guest';
-    const active = ACTIVE_BY_PAGE[route.page];
+    const active = activeNavKey(route.page, navKey);
     const nav = document.getElementById('mainnav');
     const actions = document.getElementById('useractions');
     const top = document.getElementById('topbar');
@@ -65,7 +80,9 @@ export function renderLayout(route) {
     top.classList.toggle('is-guest', !user);
     top.querySelector('.brand').setAttribute('href', user ? homeFor(user) : '/');
 
-    nav.innerHTML = NAVS[navKey].map((item) => `<a class="navlink ${item.key === active ? 'active' : ''}" href="${item.href}" data-link>${esc(item.label)}</a>`).join('');
+    // Na tela de login/cadastro fica só a logo.
+    nav.hidden = route.page === 'auth';
+    nav.innerHTML = nav.hidden ? '' : NAVS[navKey].map((item) => `<a class="navlink ${item.key === active ? 'active' : ''}" href="${item.href}" data-link>${esc(item.label)}</a>`).join('');
 
     if (!user) {
         // Na própria tela de login/cadastro não faz sentido mostrar os botões.

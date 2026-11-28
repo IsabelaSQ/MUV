@@ -1,7 +1,7 @@
 // Revisar proposta e pagar (aluno → treinador).
 import { api } from '../core/api.js';
 import { navigate } from '../core/router.js';
-import { esc, avatar, money } from '../core/ui.js';
+import { esc, avatar, money, arrow } from '../core/ui.js';
 import { mountPayment } from './payment-widget.js';
 
 export async function render(root, params) {
@@ -22,7 +22,7 @@ export async function render(root, params) {
                     <p>Formato: ${esc(offer.format)}<br>Frequência: ${esc(offer.frequency)}<br>Período: 30 dias</p>
                     <div style="font:800 27px Manrope">${money(offer.price)}<small style="font:400 13px 'DM Sans'"> / mês</small></div></div>
                 <p class="tiny">O acompanhamento só ativa depois que o pagamento é aprovado. A cada mês você decide se renova. Você pode cancelar a próxima renovação quando quiser em Pagamentos.</p>
-                <a class="btn light sm" href="/conversas/${request.id}" data-link>← Voltar à conversa</a>
+                <a class="btn light sm" href="/conversas/${request.id}" data-link>${arrow('left')} Voltar à conversa</a>
             </section>
             <section class="panel">
                 <h3>Pagamento</h3>

@@ -6,6 +6,21 @@ export function esc(value) {
     }[char]));
 }
 
+const ICON_PATHS = {
+    right: 'M4 10h11m-4-4.5L15.5 10 11 14.5',
+    left: 'M16 10H5m4-4.5L4.5 10 9 14.5',
+    next: 'M8 5l5 5-5 5',
+    prev: 'M12 5l-5 5 5 5',
+};
+
+/**
+ * Setas desenhadas em SVG, usadas em todos os botões do site no lugar de "→" e "‹".
+ * "right"/"left" são setas com haste; "next"/"prev" são chevrons para carrosséis.
+ */
+export function arrow(direction = 'right') {
+    return `<svg class="icon-arrow ${direction}" viewBox="0 0 20 20" aria-hidden="true"><path d="${ICON_PATHS[direction]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
 let toastTimer;
 export function toast(message) {
     const element = document.getElementById('toast');

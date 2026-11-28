@@ -1,9 +1,9 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
 import { navigate } from '../core/router.js';
-import { esc, toast, confirmModal } from '../core/ui.js';
+import { esc, toast, confirmModal, arrow } from '../core/ui.js';
 
-const ARROW = '<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4.5L15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ARROW = arrow();
 
 export function readMoreButton(postId, label = 'Ler artigo') {
     return `<a class="btn read-more sm" href="/blog/${postId}" data-link>${label} ${ARROW}</a>`;
@@ -26,7 +26,7 @@ export function articleCard(post, { managed = false, badge = '' } = {}) {
 function shelf(id, title, subtitle, posts, options = {}) {
     return `<section class="blog-shelf">
         <div class="blog-shelf-head"><div><h2>${title}</h2><p>${subtitle}</p></div>
-            <div class="blog-shelf-controls"><button type="button" data-scroll="${id}" data-dir="-1" aria-label="Anteriores">‹</button><button type="button" data-scroll="${id}" data-dir="1" aria-label="Próximos">›</button></div></div>
+            <div class="blog-shelf-controls"><button type="button" data-scroll="${id}" data-dir="-1" aria-label="Anteriores">${arrow('prev')}</button><button type="button" data-scroll="${id}" data-dir="1" aria-label="Próximos">${arrow('next')}</button></div></div>
         <div class="blog-carousel" id="${id}">${posts.map((post) => articleCard(post, { badge: options.views ? `${post.views.toLocaleString('pt-BR')} leituras` : '' })).join('')}</div>
     </section>`;
 }
@@ -40,7 +40,7 @@ export async function render(root) {
             <section class="hero"><div><h1>Blog do treinador</h1><p>Publique orientações para seus alunos, atualize seus artigos e acompanhe os conteúdos em alta.</p></div>
                 <a class="btn lime" href="/blog/novo" data-link>Nova publicação</a></section>
             <section class="coach-blog-section"><div class="coach-blog-section-head"><div><h2>Minhas publicações <span class="count">(${data.mine.length})</span></h2><p>Gerencie o que seus alunos e a comunidade podem ler.</p></div></div>
-                <div class="bloggrid">${data.mine.length ? data.mine.map((post) => articleCard(post, { managed: true, badge: `${post.views} leituras` })).join('') : '<div class="coach-blog-empty"><h3>Você ainda não publicou</h3><p>Compartilhe dicas, orientações e novidades do seu trabalho.</p><a class="btn lime sm" href="/blog/novo" data-link>Criar primeira publicação →</a></div>'}</div></section>
+                <div class="bloggrid">${data.mine.length ? data.mine.map((post) => articleCard(post, { managed: true, badge: `${post.views} leituras` })).join('') : `<div class="coach-blog-empty"><h3>Você ainda não publicou</h3><p>Compartilhe dicas, orientações e novidades do seu trabalho.</p><a class="btn lime sm" href="/blog/novo" data-link>Criar primeira publicação ${arrow()}</a></div>`}</div></section>
             ${shelf('blog-popular', 'Posts em alta', 'Conteúdos populares da comunidade MUV.', data.popular, { views: true })}`;
     } else {
         // "Do seu treinador" só aparece para quem tem um treinador ativo.

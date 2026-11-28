@@ -1,6 +1,6 @@
 import { api } from '../core/api.js';
 import { store } from '../core/state.js';
-import { esc, avatar, toast, money, shortDate, STATUS_LABELS, setBusy } from '../core/ui.js';
+import { esc, avatar, toast, money, shortDate, STATUS_LABELS, setBusy, arrow } from '../core/ui.js';
 import { TODAY_WORKOUT } from './workout.js';
 
 function requestCard(request) {
@@ -42,7 +42,7 @@ function activeView(user, coaching) {
     return `
         <section class="hero"><div><h1>${paused ? 'Seu plano está pausado' : `Bora treinar, ${esc(user.first_name)}!`}</h1>
             <p>${paused ? 'O período pago terminou sem a renovação. Regularize para continuar.' : `Com ${esc(coach.name)} · plano ativo até ${shortDate(coaching.paid_until)}`}</p></div>
-            ${paused ? `<a class="btn lime" href="/pagamento/${coaching.id}" data-link>Renovar acompanhamento →</a>` : '<a class="btn lime" href="/treino?iniciar=1" data-link>▶ Começar treino</a>'}
+            ${paused ? `<a class="btn lime" href="/pagamento/${coaching.id}" data-link>Renovar acompanhamento ${arrow()}</a>` : '<a class="btn lime" href="/treino?iniciar=1" data-link>▶ Começar treino</a>'}
         </section>
         ${paused ? `<div class="dangerbox">O acompanhamento parou e será retomado assim que o pagamento for confirmado.</div>` : `
         <a class="panel today-workout" href="/treino" data-link>
@@ -83,7 +83,7 @@ function emptyView(user) {
     const missing = user.athlete_profile?.missing || [];
     return `
         <section class="hero"><div><h1>Olá, ${esc(user.first_name)}</h1><p>${missing.length ? 'Complete seu perfil para receber recomendações de treinadores compatíveis.' : 'Seu perfil está completo. Agora é só encontrar um treinador.'}</p></div>
-            <a class="btn lime" href="${missing.length ? '/perfil' : '/match'}" data-link>${missing.length ? 'Completar perfil →' : 'Encontrar treinador →'}</a></section>
+            <a class="btn lime" href="${missing.length ? '/perfil' : '/match'}" data-link>${missing.length ? 'Completar perfil' : 'Encontrar treinador'} ${arrow()}</a></section>
         <section class="panel student-empty-training"><span class="eyebrow">TREINO DE HOJE</span><h2 style="font:700 23px Manrope;margin:9px 0">Seu treino aparecerá aqui</h2>
             <p style="color:var(--muted);font-size:13px;max-width:650px;line-height:1.6">Depois de escolher um treinador e confirmar o acompanhamento, você encontrará aqui o treino do dia e poderá enviar seu feedback.</p>
             <a class="btn light sm" href="/match" data-link>Escolher treinador</a></section>
